@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid px-0">
+  <div class="row g-0">
+    <div class="col-md-3 col-lg-2 admin-sidebar">
+      <div class="section-label">Overview</div>
+      <a class="nav-link d-block {% if request.endpoint=='admin.dashboard' %}active{% endif %}" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+
+      <div class="section-label">Registry</div>
+      <a class="nav-link d-block {% if request.endpoint=='admin.items' %}active{% endif %}" href="{{ url_for('admin.items') }}"><i class="bi bi-tag"></i> Items</a>
+      <a class="nav-link d-block {% if request.endpoint=='admin.transactions' %}active{% endif %}" href="{{ url_for('admin.transactions') }}"><i class="bi bi-arrow-left-right"></i> Transactions</a>
+      <a class="nav-link d-block {% if request.endpoint=='admin.categories' %}active{% endif %}" href="{{ url_for('admin.categories') }}"><i class="bi bi-grid"></i> Categories</a>
+      <a class="nav-link d-block {% if request.endpoint=='admin.locations' %}active{% endif %}" href="{{ url_for('admin.locations') }}"><i class="bi bi-geo-alt"></i> Locations</a>
+
+      <div class="section-label">Community</div>
+      <a class="nav-link d-block {% if request.endpoint=='admin.users' %}active{% endif %}" href="{{ url_for('admin.users') }}"><i class="bi bi-people"></i> Users</a>
+      <a class="nav-link d-block {% if request.endpoint=='admin.reports' %}active{% endif %}" href="{{ url_for('admin.reports') }}"><i class="bi bi-flag"></i> Reports</a>
+      <a class="nav-link d-block {% if request.endpoint=='admin.feedback' %}active{% endif %}" href="{{ url_for('admin.feedback') }}"><i class="bi bi-chat-dots"></i> Feedback</a>
+
+      <div class="section-label">System</div>
+      <a class="nav-link d-block {% if request.endpoint=='admin.logs' %}active{% endif %}" href="{{ url_for('admin.logs') }}"><i class="bi bi-journal-text"></i> Logs</a>
+      <a class="nav-link d-block {% if request.endpoint=='admin.settings' %}active{% endif %}" href="{{ url_for('admin.settings') }}"><i class="bi bi-gear"></i> Settings</a>
+    </div>
+
+    <div class="col-md-9 col-lg-10 p-4">
+      {% block admin_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

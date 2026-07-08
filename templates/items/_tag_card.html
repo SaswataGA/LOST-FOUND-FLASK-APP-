@@ -1,0 +1,15 @@
+<a href="{{ url_for('items.detail', item_id=item.Item_ID) }}" class="text-decoration-none text-reset">
+  <div class="tag-card">
+    <span class="ribbon {{ item.Item_Type|lower }}">{{ item.Item_Type }}</span>
+    <div class="tag-perforation"></div>
+    <div class="tag-body">
+      <div class="tag-id">TAG #{{ '%04d'|format(item.Item_ID) }}</div>
+      <h3>{{ item.Item_Name }}</h3>
+      <p class="tag-desc">{{ (item.Description or "No description provided.")|truncate(90) }}</p>
+      <div class="tag-meta">
+        <span><i class="bi bi-geo-alt"></i> {{ item.location.Location_Name if item.location else "Unknown" }}</span>
+        <span class="stamp stamp-{{ item.badge_class }}">{{ item.Status }}</span>
+      </div>
+    </div>
+  </div>
+</a>

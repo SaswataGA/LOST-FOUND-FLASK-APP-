@@ -1,0 +1,29 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Feedback &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Community</div>
+<h2 class="mb-4">Feedback</h2>
+
+<div class="panel p-3">
+  <div class="table-responsive">
+    <table class="ledger-table">
+      <thead><tr><th>ID</th><th>User</th><th>Rating</th><th>Feedback</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for f in feedback %}
+        <tr>
+          <td class="mono">#{{ f.Feedback_ID }}</td>
+          <td>{{ f.user.Name if f.user else '—' }}</td>
+          <td class="rating-stars">
+            {% for i in range(f.Rating) %}<i class="bi bi-star-fill"></i>{% endfor %}{% for i in range(5 - f.Rating) %}<i class="bi bi-star"></i>{% endfor %}
+          </td>
+          <td>{{ f.Feedback_Text }}</td>
+          <td class="mono">{{ f.Feedback_Date.strftime('%d %b %Y') if f.Feedback_Date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

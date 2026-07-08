@@ -1,0 +1,53 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Manage Locations &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Registry</div>
+<h2 class="mb-4">Locations</h2>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="panel p-4">
+      <h5 class="mb-3">Add location</h5>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" name="location_name" class="form-control" placeholder="e.g. Uttara Sector 7" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <input type="text" name="address" class="form-control" placeholder="Street address">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Details</label>
+          <input type="text" name="details" class="form-control" placeholder="Landmark or notes">
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Add location</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel p-3">
+      <table class="ledger-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Address</th><th>Items</th><th></th></tr></thead>
+        <tbody>
+          {% for l in locations %}
+          <tr>
+            <td class="mono">#{{ l.Location_ID }}</td>
+            <td>{{ l.Location_Name }}</td>
+            <td class="text-muted small">{{ l.Address or '—' }}</td>
+            <td>{{ l.items|length }}</td>
+            <td class="text-end">
+              <form method="POST" action="{{ url_for('admin.delete_location', loc_id=l.Location_ID) }}" onsubmit="return confirm('Delete this location?');">
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

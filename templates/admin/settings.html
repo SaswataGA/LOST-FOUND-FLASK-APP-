@@ -1,0 +1,20 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Settings &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">System</div>
+<h2 class="mb-4">Settings</h2>
+
+<div class="panel p-4" style="max-width: 640px;">
+  <form method="POST">
+    {% for s in settings %}
+    <div class="mb-3">
+      <label class="form-label">{{ s.Setting_Name }}</label>
+      <input type="text" name="setting_{{ s.Setting_ID }}" class="form-control" value="{{ s.Setting_Value }}">
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary w-100 mt-2">Save settings</button>
+  </form>
+</div>
+
+{% endblock %}

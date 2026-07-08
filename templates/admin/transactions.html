@@ -1,0 +1,36 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Manage Transactions &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Registry</div>
+<h2 class="mb-4">Transactions</h2>
+
+<div class="panel p-3">
+  <div class="table-responsive">
+    <table class="ledger-table">
+      <thead><tr><th>ID</th><th>Item</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+      <tbody>
+        {% for t in transactions %}
+        <tr>
+          <td class="mono">#{{ t.Transaction_ID }}</td>
+          <td>{% if t.item %}<a href="{{ url_for('items.detail', item_id=t.item.Item_ID) }}">{{ t.item.Item_Name }}</a>{% else %}—{% endif %}</td>
+          <td class="mono">{{ t.Transaction_Date.strftime('%d %b %Y') if t.Transaction_Date }}</td>
+          <td><span class="stamp stamp-{{ 'success' if t.Status=='Completed' else ('danger' if t.Status=='Cancelled' else 'info') }}">{{ t.Status }}</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('admin.update_txn_status', txn_id=t.Transaction_ID) }}" class="d-flex gap-1">
+              <select name="status" class="form-select form-select-sm">
+                {% for s in ['In Process','Completed','Cancelled'] %}
+                  <option value="{{ s }}" {% if t.Status==s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-sm btn-outline-primary">Set</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Manage Reports &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Community</div>
+<h2 class="mb-4">Reports</h2>
+
+<div class="panel p-3">
+  <div class="table-responsive">
+    <table class="ledger-table">
+      <thead><tr><th>ID</th><th>Title</th><th>Submitted by</th><th>Date</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for r in reports %}
+        <tr>
+          <td class="mono">#{{ r.Report_ID }}</td>
+          <td>
+            {{ r.Report_Title }}
+            <div class="text-muted small">{{ r.Report_Description }}</div>
+          </td>
+          <td>{{ r.user.Name if r.user else '—' }}</td>
+          <td class="mono">{{ r.Report_Date.strftime('%d %b %Y') if r.Report_Date }}</td>
+          <td><span class="stamp stamp-{{ 'success' if r.Is_Resolved else 'warning' }}">{{ 'Resolved' if r.Is_Resolved else 'Pending' }}</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('admin.resolve_report', report_id=r.Report_ID) }}">
+              <button class="btn btn-sm btn-outline-primary">{{ 'Reopen' if r.Is_Resolved else 'Mark resolved' }}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

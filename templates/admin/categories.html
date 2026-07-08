@@ -1,0 +1,44 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Manage Categories &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Registry</div>
+<h2 class="mb-4">Categories</h2>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="panel p-4">
+      <h5 class="mb-3">Add category</h5>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" name="category_name" class="form-control" placeholder="e.g. Umbrellas" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Add category</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel p-3">
+      <table class="ledger-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Items</th><th></th></tr></thead>
+        <tbody>
+          {% for c in categories %}
+          <tr>
+            <td class="mono">#{{ c.Category_ID }}</td>
+            <td><i class="bi {{ c.icon }}"></i> {{ c.Category_Name }}</td>
+            <td>{{ c.items|length }}</td>
+            <td class="text-end">
+              <form method="POST" action="{{ url_for('admin.delete_category', cat_id=c.Category_ID) }}" onsubmit="return confirm('Delete this category?');">
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Profile &middot; {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container mt-2">
+  <div class="section-eyebrow">Account</div>
+  <h2 class="mb-4">Your profile</h2>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="panel p-4">
+        <h5 class="mb-3">Details</h5>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Full name</label>
+            <input type="text" name="name" class="form-control" value="{{ current_user.Name }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" value="{{ current_user.Email }}" disabled>
+            <div class="form-text">Email cannot be changed.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" name="phone" class="form-control" value="{{ current_user.Phone or '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Address</label>
+            <input type="text" name="address" class="form-control" value="{{ current_user.Address or '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">New password <span class="text-muted">(leave blank to keep current)</span></label>
+            <input type="password" name="password" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Save changes</button>
+        </form>
+      </div>
+
+      <div class="panel p-4 mt-3">
+        <h6 class="mb-2">Need to escalate something?</h6>
+        <p class="text-muted small">Submit a formal report and our team will follow up.</p>
+        <a href="{{ url_for('main.new_report') }}" class="btn btn-outline-primary w-100"><i class="bi bi-flag"></i> Submit a report</a>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="panel p-4 mb-4">
+        <h5 class="mb-3">Your reports</h5>
+        {% if my_reports %}
+          {% for r in my_reports %}
+          <div class="border-bottom pb-2 mb-2">
+            <div class="d-flex justify-content-between">
+              <strong>{{ r.Report_Title }}</strong>
+              <span class="mono small text-muted">{{ r.Report_Date.strftime('%d %b %Y') if r.Report_Date }}</span>
+            </div>
+            <p class="text-muted small mb-1">{{ r.Report_Description }}</p>
+            <span class="stamp stamp-{{ 'success' if r.Is_Resolved else 'warning' }}">{{ 'Resolved' if r.Is_Resolved else 'Pending' }}</span>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-muted small mb-0">You haven't submitted any reports.</p>
+        {% endif %}
+      </div>
+
+      <div class="panel p-4">
+        <h5 class="mb-3">Your feedback</h5>
+        {% if my_feedback %}
+          {% for f in my_feedback %}
+          <div class="border-bottom pb-2 mb-2">
+            <div class="rating-stars">
+              {% for i in range(f.Rating) %}<i class="bi bi-star-fill"></i>{% endfor %}{% for i in range(5 - f.Rating) %}<i class="bi bi-star"></i>{% endfor %}
+            </div>
+            <p class="text-muted small mb-0">{{ f.Feedback_Text }}</p>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-muted small mb-0">You haven't left any feedback yet. <a href="{{ url_for('main.feedback') }}">Share your thoughts</a>.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

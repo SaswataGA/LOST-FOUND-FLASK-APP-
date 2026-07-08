@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Log in &middot; {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="auth-card">
+    <div class="section-eyebrow mb-1">Registry access</div>
+    <h2 class="mb-1">Welcome back</h2>
+    <p class="text-muted mb-4">Log in to report, track, and claim items.</p>
+
+    <form method="POST" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Email address</label>
+        <input type="email" name="email" class="form-control" placeholder="you@example.com" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+      </div>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="remember" id="remember">
+        <label class="form-check-label" for="remember">Keep me logged in</label>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Log in</button>
+    </form>
+
+    <p class="text-center mt-4 mb-0 text-muted">Don't have an account? <a href="{{ url_for('auth.register') }}">Sign up</a></p>
+
+    <div class="mt-4 pt-3 border-top">
+      <div class="mono text-muted" style="font-size:0.78rem;">
+        Demo login &mdash; any seeded user email, password: <strong>Passw0rd!</strong><br>
+        e.g. sohail@gmail.com (User) &middot; molla.rashied.hussein@gmail.com (Admin)
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

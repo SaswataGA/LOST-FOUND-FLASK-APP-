@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Feedback &middot; {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container mt-2">
+  <div class="section-eyebrow">Community voice</div>
+  <h2 class="mb-4">Feedback</h2>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="panel p-4">
+        <h5 class="mb-1">Share your experience</h5>
+        <p class="text-muted small mb-3">Average rating so far: <strong>{{ avg_rating }} / 5</strong></p>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <select name="rating" class="form-select" required>
+              <option value="">Choose a rating</option>
+              <option value="5">5 — Excellent</option>
+              <option value="4">4 — Good</option>
+              <option value="3">3 — Okay</option>
+              <option value="2">2 — Needs work</option>
+              <option value="1">1 — Poor</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Your feedback</label>
+            <textarea name="feedback_text" rows="4" class="form-control" placeholder="Tell us what worked and what didn't..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Submit feedback</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="panel p-4">
+        <h5 class="mb-3">What others are saying</h5>
+        {% for f in all_feedback %}
+        <div class="border-bottom pb-2 mb-2">
+          <div class="d-flex justify-content-between">
+            <div class="rating-stars">
+              {% for i in range(f.Rating) %}<i class="bi bi-star-fill"></i>{% endfor %}{% for i in range(5 - f.Rating) %}<i class="bi bi-star"></i>{% endfor %}
+            </div>
+            <span class="mono small text-muted">{{ f.Feedback_Date.strftime('%d %b %Y') if f.Feedback_Date }}</span>
+          </div>
+          <p class="text-muted small mb-0 mt-1">{{ f.Feedback_Text }}</p>
+        </div>
+        {% else %}
+          <p class="text-muted small mb-0">No feedback submitted yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

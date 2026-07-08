@@ -1,0 +1,43 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Admin Dashboard &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Control room</div>
+<h2 class="mb-4">Admin dashboard</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.users }}</div><div class="label">Users</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.items }}</div><div class="label">Items</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.transactions }}</div><div class="label">Transactions</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.reports }}</div><div class="label">Open reports</div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.lost }}</div><div class="label">Lost items</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.found }}</div><div class="label">Found items</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-card"><div class="num">{{ stats.avg_rating }}</div><div class="label">Avg. rating</div></div></div>
+</div>
+
+<div class="panel p-4">
+  <h5 class="mb-3">Recent system activity</h5>
+  <div class="table-responsive">
+    <table class="ledger-table">
+      <thead><tr><th>ID</th><th>Action</th><th>Description</th><th>By</th><th>When</th></tr></thead>
+      <tbody>
+        {% for log in recent_logs %}
+        <tr>
+          <td class="mono">#{{ log.Audit_Trail_ID }}</td>
+          <td>{{ log.Action_Type }}</td>
+          <td>{{ log.Action_Description }}</td>
+          <td>{{ log.user.Name if log.user else '—' }}</td>
+          <td class="mono">{{ log.Action_Date.strftime('%d %b %Y') if log.Action_Date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted text-center">No activity yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

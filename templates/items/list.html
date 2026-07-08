@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Browse Items &middot; {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container mt-2">
+
+  <div class="section-eyebrow">The registry</div>
+  <h2 class="mb-4">Browse lost &amp; found items</h2>
+
+  <form method="GET" class="panel p-3 mb-4">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label">Search</label>
+        <input type="text" name="q" class="form-control" placeholder="Item name or description" value="{{ search }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Type</label>
+        <select name="type" class="form-select">
+          <option value="">All</option>
+          <option value="Lost" {% if item_type=='Lost' %}selected{% endif %}>Lost</option>
+          <option value="Found" {% if item_type=='Found' %}selected{% endif %}>Found</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select">
+          <option value="">All</option>
+          {% for c in categories %}
+          <option value="{{ c.Category_ID }}" {% if category_id==c.Category_ID %}selected{% endif %}>{{ c.Category_Name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Location</label>
+        <select name="location" class="form-select">
+          <option value="">All</option>
+          {% for l in locations %}
+          <option value="{{ l.Location_ID }}" {% if location_id==l.Location_ID %}selected{% endif %}>{{ l.Location_Name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> Filter</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-muted small">{{ pagination.total }} item(s) found</span>
+    {% if search or item_type or category_id or location_id %}
+      <a href="{{ url_for('items.browse') }}" class="small">Clear filters</a>
+    {% endif %}
+  </div>
+
+  <div class="row g-4">
+    {% for item in items %}
+      <div class="col-sm-6 col-lg-4">
+        {% include "items/_tag_card.html" %}
+      </div>
+    {% else %}
+      <div class="empty-state w-100"><i class="bi bi-search"></i><p class="mt-2 mb-0">No items match your search.</p></div>
+    {% endfor %}
+  </div>
+
+  {% if pagination.pages > 1 %}
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% for p in pagination.iter_pages() %}
+        {% if p %}
+          <li class="page-item {% if p == pagination.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('items.browse', page=p, q=search, type=item_type, category=category_id, location=location_id) }}">{{ p }}</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Manage Items &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Registry</div>
+<h2 class="mb-4">Items</h2>
+
+<div class="panel p-3">
+  <div class="table-responsive">
+    <table class="ledger-table">
+      <thead><tr><th>Tag</th><th>Name</th><th>Type</th><th>Category</th><th>Reporter</th><th>Status</th><th>Update</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="mono">#{{ '%04d'|format(item.Item_ID) }}</td>
+          <td><a href="{{ url_for('items.detail', item_id=item.Item_ID) }}">{{ item.Item_Name }}</a></td>
+          <td>{{ item.Item_Type }}</td>
+          <td>{{ item.category.Category_Name if item.category else '—' }}</td>
+          <td>{{ item.reporter.Name if item.reporter else '—' }}</td>
+          <td><span class="stamp stamp-{{ item.badge_class }}">{{ item.Status }}</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('admin.update_item_status', item_id=item.Item_ID) }}" class="d-flex gap-1">
+              <select name="status" class="form-select form-select-sm">
+                {% for s in status_choices %}
+                  <option value="{{ s }}" {% if item.Status==s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-sm btn-outline-primary">Set</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

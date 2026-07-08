@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ item.Item_Name }} &middot; {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container mt-2">
+  <a href="{{ url_for('items.browse') }}" class="small">&larr; Back to registry</a>
+
+  <div class="row mt-3 g-4">
+    <div class="col-lg-8">
+      <div class="panel p-4 position-relative">
+        <span class="ribbon {{ item.Item_Type|lower }}" style="position:absolute; top:0; right:0; border-radius: 0 4px 0 6px;">{{ item.Item_Type }}</span>
+        <div class="tag-id mono mb-1">TAG #{{ '%04d'|format(item.Item_ID) }}</div>
+        <h1 class="mb-2" style="font-size:1.9rem;">{{ item.Item_Name }}</h1>
+        <span class="stamp stamp-{{ item.badge_class }} mb-3 d-inline-block">{{ item.Status }}</span>
+
+        <p class="mt-2" style="font-size:1.02rem;">{{ item.Description or "No description provided." }}</p>
+
+        <div class="row mt-4 pt-3 border-top">
+          <div class="col-6 col-md-3">
+            <div class="label text-muted" style="font-size:0.75rem; text-transform:uppercase;">Category</div>
+            <div><i class="bi {{ item.category.icon if item.category else 'bi-tag' }}"></i> {{ item.category.Category_Name if item.category else 'Uncategorized' }}</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="label text-muted" style="font-size:0.75rem; text-transform:uppercase;">Location</div>
+            <div><i class="bi bi-geo-alt"></i> {{ item.location.Location_Name if item.location else 'Unknown' }}</div>
+          </div>
+          <div class="col-6 col-md-3 mt-3 mt-md-0">
+            <div class="label text-muted" style="font-size:0.75rem; text-transform:uppercase;">Date reported</div>
+            <div class="mono">{{ item.Date_Reported.strftime('%d %b %Y') }}</div>
+          </div>
+          <div class="col-6 col-md-3 mt-3 mt-md-0">
+            <div class="label text-muted" style="font-size:0.75rem; text-transform:uppercase;">Reported by</div>
+            <div>{{ item.reporter.Name if item.reporter else 'Anonymous' }}</div>
+          </div>
+        </div>
+
+        {% if item.location and item.location.Address %}
+          <div class="mt-3 pt-3 border-top text-muted small">
+            <i class="bi bi-signpost"></i> {{ item.location.Address }}
+            {% if item.location.Additional_Details %} &mdash; {{ item.location.Additional_Details }}{% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="panel p-4">
+        <h5 class="mb-3">Claim this item</h5>
+        {% if current_user.is_authenticated %}
+          {% if item.Status in ('Completed','Cancelled') %}
+            <p class="text-muted small">This case is closed and can no longer be claimed.</p>
+          {% elif item.User_ID == current_user.User_ID %}
+            <p class="text-muted small">You reported this item.</p>
+            <a href="{{ url_for('items.edit_item', item_id=item.Item_ID) }}" class="btn btn-outline-primary w-100 mb-2"><i class="bi bi-pencil"></i> Edit</a>
+            <form method="POST" action="{{ url_for('items.delete_item', item_id=item.Item_ID) }}" onsubmit="return confirm('Delete this item permanently?');">
+              <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-trash"></i> Delete</button>
+            </form>
+          {% else %}
+            <p class="text-muted small">Think this is yours, or you're returning it? Submit a claim and the team will verify it.</p>
+            <form method="POST" action="{{ url_for('items.claim_item', item_id=item.Item_ID) }}">
+              <button type="submit" class="btn btn-gold w-100"><i class="bi bi-hand-index-thumb"></i> Submit a claim</button>
+            </form>
+          {% endif %}
+        {% else %}
+          <p class="text-muted small">Log in to submit a claim on this item.</p>
+          <a href="{{ url_for('auth.login', next=request.path) }}" class="btn btn-primary w-100">Log in to claim</a>
+        {% endif %}
+      </div>
+
+      {% if txn %}
+      <div class="panel p-4 mt-3">
+        <h6 class="mb-2">Latest transaction</h6>
+        <div class="d-flex justify-content-between small">
+          <span class="text-muted">Status</span>
+          <span class="stamp stamp-{{ 'success' if txn.Status=='Completed' else ('danger' if txn.Status=='Cancelled' else 'info') }}">{{ txn.Status }}</span>
+        </div>
+        <div class="d-flex justify-content-between small mt-2">
+          <span class="text-muted">Date</span>
+          <span class="mono">{{ txn.Transaction_Date.strftime('%d %b %Y') if txn.Transaction_Date else '—' }}</span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

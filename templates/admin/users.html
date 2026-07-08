@@ -1,0 +1,38 @@
+{% extends "admin/_layout.html" %}
+{% block title %}Manage Users &middot; {{ app_name }}{% endblock %}
+{% block admin_content %}
+
+<div class="section-eyebrow">Community</div>
+<h2 class="mb-4">Users</h2>
+
+<div class="panel p-3">
+  <div class="table-responsive">
+    <table class="ledger-table">
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Last activity</th><th></th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td class="mono">#{{ u.User_ID }}</td>
+          <td>{{ u.Name }}</td>
+          <td>{{ u.Email }}</td>
+          <td>{{ u.Phone or '—' }}</td>
+          <td><span class="stamp stamp-{{ 'primary' if u.Role=='Admin' else 'secondary' }}">{{ u.Role }}</span></td>
+          <td class="mono small">{{ u.Activity_Type }} &middot; {{ u.Activity_Date.strftime('%d %b %Y') if u.Activity_Date }}</td>
+          <td class="text-end">
+            <form method="POST" action="{{ url_for('admin.toggle_role', user_id=u.User_ID) }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-primary" {% if u.User_ID == current_user.User_ID %}disabled{% endif %}>
+                Make {{ 'User' if u.Role=='Admin' else 'Admin' }}
+              </button>
+            </form>
+            <form method="POST" action="{{ url_for('admin.delete_user', user_id=u.User_ID) }}" class="d-inline" onsubmit="return confirm('Delete this user?');">
+              <button class="btn btn-sm btn-outline-danger" {% if u.User_ID == current_user.User_ID %}disabled{% endif %}>Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

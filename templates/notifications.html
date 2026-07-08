@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Notifications &middot; {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container mt-2">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <div class="section-eyebrow">Inbox</div>
+      <h2 class="mb-0">Notifications</h2>
+    </div>
+    {% if notes %}
+    <form method="POST" action="{{ url_for('main.mark_all_read') }}">
+      <button type="submit" class="btn btn-outline-primary btn-sm">Mark all as read</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    {% for n in notes %}
+    <div class="d-flex justify-content-between align-items-start p-3 {% if not loop.last %}border-bottom{% endif %}" style="{% if not n.Is_Read %}background:var(--line-soft);{% endif %}">
+      <div class="d-flex gap-2">
+        {% if not n.Is_Read %}<span style="width:8px;height:8px;border-radius:50%;background:var(--coral);margin-top:6px;flex-shrink:0;"></span>{% else %}<span style="width:8px;"></span>{% endif %}
+        <div>
+          <div>{{ n.Message }}</div>
+          <div class="mono text-muted small mt-1">{{ n.Notification_Date.strftime('%d %b %Y') if n.Notification_Date }} &middot; {{ n.Notification_Time.strftime('%H:%M') if n.Notification_Time }}</div>
+        </div>
+      </div>
+      {% if not n.Is_Read %}
+      <form method="POST" action="{{ url_for('main.mark_notification_read', note_id=n.Notification_ID) }}">
+        <button type="submit" class="btn btn-sm btn-outline-primary">Mark read</button>
+      </form>
+      {% endif %}
+    </div>
+    {% else %}
+      <div class="empty-state"><i class="bi bi-bell"></i><p class="mt-2 mb-0">No notifications yet.</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
